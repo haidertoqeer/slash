@@ -1,0 +1,172 @@
+.capsule-carousel {
+  background-color: $bg-newsletter; // replaced $c-bg (#e6e8e1)
+  padding: 60px 0;
+  font-family: $primary-font;
+
+  .carousel-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: $container-width;
+    margin: auto;
+    height: 560px;
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.6s ease;
+  }
+
+  .carousel-slide {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 500px;
+    flex-shrink: 0;
+    padding: 20px;
+
+    /* Text block with gradient overlay */
+    .text-block {
+      flex: 1;
+      padding: 20px;
+      position: relative;
+      top: -215px; // start position
+      opacity: 0.1;
+      transition: all 0.5s ease;
+
+      /* Gradient overlay for text only */
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to top,
+          $bg-newsletter 0%,
+          rgba($bg-newsletter, 0.7) 50%,
+          rgba($bg-newsletter, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      h2,
+      p,
+      .read-btn {
+        position: relative;
+        z-index: 2; // above gradient
+      }
+
+      h2 {
+        font-size: 70px;
+        letter-spacing: -1.1px;
+        font-weight: 400;
+        margin-bottom: 15px;
+      }
+
+      p {
+        max-width: 540px;
+        font-size: 17px;
+        margin-bottom: 20px;
+        line-height: 21px;
+        font-weight: 300;
+      }
+
+      .read-btn {
+        display: inline-block;
+        padding: 10px 25px;
+        border: 1px solid $body-black; // replaced $c-text
+        border-radius: 50px;
+        color: $body-black;
+        text-decoration: none;
+        font-size: 14px;
+        background-color: transparent;
+      }
+    }
+
+    /* Image hidden until active */
+    .image-block {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease;
+
+      img {
+        width: 90%;
+        max-height: 446px;
+        border-radius: 15px;
+        object-fit: cover;
+      }
+    }
+
+    /* Active slide */
+    &.active {
+      .text-block {
+        opacity: 1;
+        top: 0; // slide down into place
+      }
+
+      .image-block {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  /* Navigation dots */
+  .carousel-nav {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 3;
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border: 1px solid $body-black;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.3s ease;
+
+      &.active {
+        background: $body-black;
+      }
+    }
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    .carousel-slide {
+      flex-direction: column;
+      text-align: center;
+      height: auto; // better for stacking content
+
+      .text-block {
+        padding: 10px;
+        top: 0; // avoid offset on mobile
+        opacity: 1; // always visible on mobile
+
+        h2 {
+          font-size: 50px;
+          letter-spacing: -1.1px;
+        }
+      }
+
+      .image-block {
+        opacity: 1;
+        visibility: visible;
+        img {
+          width: 100%;
+          max-height: 446px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.theme-btn {
+    color: $full-white;
+    border: 1px solid;
+    padding: 9px 44px;
+    border-radius: 100px;
+    display: inline-block;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+
+    &:hover {
+        background-color: $body-black;
+        color: $full-white;
+        border-color: $black-color;
+    }
+}

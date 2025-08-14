@@ -1,0 +1,109 @@
+$bg-newsletter: #f5f6f1; // Adjust if needed
+$heading-size: 70px;
+$letter-spacing: -1.1px;
+$transition-speed: 0.5s;
+
+.virtual-tours {
+  background-color: $bg-newsletter;
+  padding: 80px 0;
+
+  .virtual-tours-content {
+    display: flex;
+    align-items: center; // Vertically center text & image
+    gap: 40px;
+
+    @media (max-width: 992px) {
+      flex-direction: column;
+      text-align: center;
+      gap: 30px;
+    }
+  }
+ 
+  .text-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; // Align content vertically
+    max-width: 550px; // Keep readable line length
+
+    h2 {
+      font-size: $heading-size;
+      letter-spacing: $letter-spacing;
+      margin-bottom: 20px;
+      font-weight: 400;
+      text-align: center;
+
+      @media (max-width: 768px) {
+        font-size: 42px;
+      }
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 29px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .read-more-btn {
+      display: inline-block;
+      padding: 7px 33px;
+      border: 1px solid #000;
+      border-radius: 50px;
+      font-size: 16px;
+      color: #000;
+      text-decoration: none;
+      align-self: flex-start; // Prevents full-width button
+      transition: all 0.3s ease;
+      margin: auto;
+
+      &:hover {
+        background-color: #000;
+        color: #fff;
+      }
+
+      @media (max-width: 992px) {
+        align-self: center; // Center button on mobile/tablet
+      }
+    }
+  }
+
+  .image-content {
+  flex: 1;
+
+  .image-box {
+    position: relative;
+    width: 100%;
+    height: 480px; // Fixed height for large screens
+    border-radius: 15px;
+    overflow: hidden;
+    background: url('./../img/virtualTours/virtualtour.png') no-repeat center/cover;
+    transition: background $transition-speed ease-in-out;
+
+    @media (max-width: 992px) {
+      height: 380px; // Tablet
+    }
+
+    @media (max-width: 576px) {
+      height: 280px; // Mobile
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0);
+      transition: background-color $transition-speed ease-in-out;
+    }
+
+    &:hover {
+      background: url('./../img/virtualTours/hover/virtualtour.png') no-repeat center/cover;
+
+      &::before {
+        background-color: rgba(0, 0, 0, 0.3);
+      }
+    }
+  }
+}
+
+}

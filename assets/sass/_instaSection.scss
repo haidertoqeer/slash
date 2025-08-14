@@ -1,0 +1,121 @@
+.instagram-section {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: $full-white;
+
+  .insta-link {
+    font-size: clamp(22px, 3vw, 29px);
+    font-weight: 500;
+    border-bottom: 1px solid;
+  }
+
+  p {
+    margin-bottom: 30px;
+    color: rgba($body-black, 0.8);
+    font-weight: 400;
+    font-size: 18px;
+  }
+
+  .insta-carousel-container {
+    position: relative;
+    overflow: hidden;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .insta-carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .insta-slide {
+    flex: 0 0 calc(100% / 5); // 5 per row desktop
+    padding: 10px;
+
+    @media (max-width: 992px) {
+      flex: 0 0 calc(100% / 3);
+    }
+
+    @media (max-width: 600px) {
+      flex: 0 0 calc(100% / 2);
+    }
+
+    @media (max-width: 400px) {
+      flex: 0 0 100%;
+    }
+  }
+
+  .insta-img-box {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      display: block;
+      border-radius: inherit;
+      transition: transform 0.3s ease;
+    }
+
+    .insta-overlay {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $full-white;
+      font-size: 32px;
+     transition: opacity 0.5s cubic-bezier(0, 0, 0.1, 1);
+    }
+
+    &:hover {
+      img {
+        // transform: scale(1.05);
+      }
+      .insta-overlay {
+        opacity: 1;
+      }
+    }
+  }
+
+  .insta-btn {
+    display: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba($body-black, 0.7);
+    color: $full-white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 50%;
+
+    &.insta-prev { left: 10px; }
+    &.insta-next { right: 10px; }
+  }
+
+  .insta-nav {
+    margin-top: 15px;
+
+    .insta-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 5px;
+      border-radius: 50%;
+      background-color: $full-white;
+      border: 1px solid;
+      cursor: pointer;
+
+      &.active {
+        background-color: $body-black;
+      }
+    }
+  }
+}

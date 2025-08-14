@@ -1,0 +1,170 @@
+.carousel {
+  position: relative;
+  max-width: 100%;
+  margin: auto;
+
+  .carousel-track-container {
+    overflow: hidden;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.4s ease;
+
+    li img {
+      width: 100%;
+      display: block;
+    }
+  }
+
+  .carousel-slide {
+    flex: 0 0 calc(100% / 3); // 3 per row
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 768px) {
+      flex: 0 0 100%; // 1 per row
+    }
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: $body-black;
+    color: $full-white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 50%;
+    width: 41px;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.prev {
+      left: -30px;
+      @include breakpoint(sm, max) { left: 5px; }
+    }
+
+    &.next {
+      right: -30px;
+      @include breakpoint(sm, max) { right: 5px; }
+    }
+  }
+
+  .carousel-nav {
+    text-align: center;
+    margin-top: 10px;
+
+    .carousel-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 5px;
+      background-color: $full-white;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 1px solid;
+
+      &.active {
+        background-color: #333;
+      }
+    }
+  }
+
+  .descripton-box {
+    position: absolute;
+    bottom: 100px;
+    color: $text-white;
+    z-index: 1;
+    width: 100%;
+    text-align: center;
+
+    .title {
+      letter-spacing: -1.1px;
+      display: block;
+      font-size: clamp(20px, 3vw, 40px);
+      font-weight: 400;
+    }
+
+    a {
+      font-weight: 500;
+      font-size: 14px;
+      transition: all 0.3s;
+      border-bottom: 1px solid transparent;
+      position: relative;
+      left: 0;
+    }
+  }
+}
+
+// Overlay box shared styles
+.overlay-box {
+  position: relative;
+  height: 526px;
+  border-radius: 15px;
+  overflow: hidden;
+
+  // Dark overlay
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $body-black-30;
+    z-index: 1;
+    border-radius: inherit;
+    transition: background-color 0.3s ease-in-out;
+  }
+
+  &:hover::before {
+    background-color: $body-black-60;
+  }
+
+  &:hover a {
+    border-color: $full-white;
+    left: 1px;
+  }
+
+  // Hover image fade layer
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    border-radius: inherit;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+// Overlay image variants
+$images: (
+  image-1: ("AprilSubs1-1024x435-1.png", "hover/AprilSubs1-1024x435-1.png"),
+  image-2: ("AprilSubs1-1024x435-2.png", "hover/AprilSubs1-1024x435-2.png"),
+  image-3: ("AprilSubs1-1024x435.png",   "hover/AprilSubs1-1024x435.png")
+);
+
+@each $name, $files in $images {
+  .overlay-box.#{$name} {
+    background: url("./../img/ourCollections/#{nth($files, 1)}") no-repeat center/cover;
+
+    &::after {
+      background-image: url("./../img/ourCollections/#{nth($files, 2)}");
+    }
+  }
+}

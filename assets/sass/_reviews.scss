@@ -1,0 +1,136 @@
+.reviews-section {
+  text-align: center;
+  padding: 80px 20px;
+  background: $full-white;
+  padding-bottom: 0;
+
+  h2 {
+    font-size: clamp(32px, 5vw, 70px);
+    letter-spacing: -1.1px;
+    margin-bottom: 50px;
+    font-weight: 400;
+  }
+
+  .reviews-carousel-container {
+    position: relative;
+    overflow: hidden;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .reviews-track {
+    display: flex;
+    transition: transform 0.4s ease;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .review-slide {
+    flex: 0 0 calc(100% / 3);
+    padding: 10px;
+
+    @media (max-width: 992px) {
+      flex: 0 0 calc(100% / 2);
+    }
+
+    @media (max-width: 600px) {
+      flex: 0 0 100%;
+    }
+  }
+
+  .review-card {
+    background: #EAEBE4;
+    border: 1px solid #C4C4C2;
+    padding: 25px;
+    text-align: left;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    .stars {
+      font-size: 18px;
+      color: $body-black;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 17px;
+      font-weight: 400;
+      margin-bottom: 20px;
+      line-height: 20px;
+      color: rgba($body-black, 0.8);
+    }
+
+    .author {
+      font-weight: 600;
+      font-size: 14px;
+    }
+  }
+
+  .reviews-btn {
+    position: absolute;
+    display: none;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba($body-black, 0.8);
+    color: $full-white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 50%;
+
+    &.reviews-prev { left: 10px; }
+    &.reviews-next { right: 10px; }
+  }
+
+  .reviews-nav {
+    margin-top: 15px;
+
+    .review-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin: 5px;
+      border-radius: 50%;
+      background-color: $full-white;
+      border: 1px solid;
+      cursor: pointer;
+
+      &.active {
+        background-color: $body-black;
+      }
+    }
+  }
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 20px;
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  width: max-content; // make container only as wide as stars
+
+  .stars-outline {
+    color: #ccc; // empty stars
+  }
+
+  .stars-filled {
+    color: $body-black; // filled stars
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    overflow: hidden; // THIS is what clips stars
+    height: 100%;     // ensures vertical clipping too
+  }
+}

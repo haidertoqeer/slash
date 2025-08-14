@@ -1,0 +1,530 @@
+// Web Template Design
+@import "responsive";
+@import "variables";
+@import "mixins";
+@import "buttons";
+@import "ourCollections";
+@import "footer";
+@import "newsletter";
+@import "instaSection";
+@import "reviews";
+@import "virtualTour";
+@import "twoCards";
+@import "favorites"; 
+@import "capsule";
+@import "coffeeHero";
+@import "newProduct";  
+// body{
+//     background-color: rgb(246, 252, 255);
+//     @include breakpoint(lg, max){
+//         background-color: rgb(252, 255, 196)
+//     }
+//     @include breakpoint(sm, max){
+//         background-color: rgb(255, 244, 244);
+//     }
+// }
+// top bar
+* {
+  // transition: all 0.2s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+ul {
+  padding: 0;
+  margin: 0;
+  list-style-type: none;
+}
+
+body {
+  font-family: $primary-font;
+  color: $body-black;
+  // @include letter-space(-4px);
+}
+
+#top_bar {
+  background-color: $black-color;
+  color: $text-white;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 9;
+}
+
+.navbar-custom {
+  position: unset;
+  color: $text-white;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  justify-content: space-between;
+z-index: 9;
+  &:hover {
+    background-color: $bg-header;
+     @include breakpoint(sm, max){
+      background-color: transparent;
+    }
+  }
+
+  &:hover .left-side-nav {
+    li a {
+      color: $body-black;
+    }
+  }
+
+  &:hover #logo img {
+    filter: brightness(0) saturate(100%);
+     @include breakpoint(sm, max){
+filter: unset;
+     }
+  }
+
+  &:hover .right-icons img {
+    filter: unset;
+  }
+}
+
+.left-side-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: inline-block;
+
+    a {
+      min-height: 92px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 5px;
+      text-decoration: none;
+      color: $text-white;
+      font-weight: 500;
+
+      @include breakpoint(xl, max) {
+        font-size: 12px;
+      }
+
+      @include breakpoint(sm, max) {
+        min-height: unset;
+      }
+
+      i {
+        transition: transform 0.3s ease;
+      }
+    }
+
+    /* Rotate arrow on hover */
+    .mega-dropdown {
+      position: absolute;
+      bottom: unset;
+      left: 0;
+      right: 0;
+      background: $bg-header;
+      border: 1px solid #ddd;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+
+      @include breakpoint(sm, max) {
+        position: relative;
+        bottom: 0;
+        display: none;
+      }
+
+      .mega-content {
+        // display: grid;
+        // grid-template-columns: repeat(2, 1fr);
+        // gap: 20px;
+      }
+
+      ul {
+        li {
+          a {
+            color: $black-color;
+          }
+        }
+      }
+
+      &.active-dropdown {
+        @include breakpoint(sm, max) {
+          visibility: visible;
+          opacity: 1;
+          display: block;
+        }
+      }
+    }
+
+    /* Show dropdown on hover */
+    &:hover .mega-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+}
+
+li.dropdown {
+  position: static;
+
+  &:hover a svg {
+    transform: rotate(180deg);
+  }
+}
+
+#right-side-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+
+  .right-icons a img {
+    height: 16px;
+  }
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  margin: 0 20px;
+}
+
+#hero {
+  .hero-description{
+    position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+      width: 100%;
+    text-align: center;
+     @include breakpoint(sm, max) {
+top: 65%;
+     }
+  h2{
+   font-size: clamp(32px, 6vw, 91px);
+    color: $full-white;
+    font-weight: 400;
+  }
+  }
+  margin-top: -130px;
+  z-index: 1;
+  position: relative;
+video{
+   @include breakpoint(sm, max) {
+    min-height: 100vh;
+    object-fit: cover;
+  }
+}
+  .video-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #0A0A09B2;
+  }
+}
+
+#logo {
+  margin: 0 10px;
+  text-align: center;
+}
+
+.right-icons img {
+  filter: brightness(0) invert(1);
+   @include breakpoint(sm, max){
+ filter: brightness(0) invert(1) saturate(100%) contrast(100%) !important
+     }
+}
+
+.after-line-separator::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  background: $full-white;
+  bottom: 0;
+  left: 50px;
+  right: 50px;
+   @include breakpoint(sm, max) {
+   display: none;
+  }
+}
+
+.parent {
+  display: flex;
+  align-items: center;
+  margin: 0 20px;
+
+  @include breakpoint(sm, max) {
+    justify-content: space-between;
+  }
+
+  .child {
+    flex: 1; // default grow/shrink
+
+    @include breakpoint(sm, max) {
+      flex: unset;
+    }
+
+    &.center {
+      flex: 0 0 180px; // fixed 200px
+
+      @include breakpoint(xl, max) {
+        flex: 0 0 170px;
+      }
+
+      @include breakpoint(sm, max) {
+        flex: 0 0 120px;
+      }
+    }
+
+    &.first,
+    &.third {
+      flex: 1 1 0; // share remaining space equally
+
+      @include breakpoint(sm, max) {
+        flex: unset;
+      }
+    }
+  }
+}
+
+.left-side-nav {
+  .right {
+    li {
+      a {
+        padding: 15px;
+      }
+    }
+  }
+}
+
+// 
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $full-white;
+    transition: 0.3s;
+  }
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  // left: -100%;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  padding: 20px;
+
+  &>span {
+    position: absolute;
+    right: 20px;
+    font-size: 20px;
+    top: 10px;
+  }
+
+  &.open {
+    left: 0;
+    display: block;
+    margin-top: 50px;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+
+    li {
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+  }
+}
+
+@media (max-width: 1140px) {
+  .burger {
+    display: flex;
+  }
+
+  @media (max-width: 1140px) {
+
+    .left-side-nav,
+    .right-side-nav {
+      display: none;
+    }
+
+    .mobile-menu.open .left-side-nav,
+    .mobile-menu.open .right-side-nav {
+      display: block; // show again when mobile menu is open
+    }
+
+    .left-side-nav li {
+      display: block;
+    }
+  }
+
+  .right-icons {
+    display: flex;
+    gap: 15px;
+
+    @include breakpoint(sm, max) {
+      gap: 0;
+    }
+  }
+}
+
+.d-flex-mega {
+  display: flex;
+
+  @include breakpoint(sm, max) {
+    display: block;
+  }
+
+  >div:first-child {
+    flex: 1; // base size
+  }
+
+  >div:nth-child(2) {
+    flex: 1.4; // 20% bigger than first
+  }
+}
+
+.titles {
+  color: $body-black;
+  text-align: center;
+
+  h5.title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 0;
+    margin-top: 10px;
+
+  }
+
+  p.sub-title {
+    font-size: 14px;
+  }
+}
+
+.inner-mega-content-box-child {
+  color: $body-black;
+  text-align: center;
+  padding-left: 25px;
+
+  .image-box {
+    .img-mega-box {
+      img {
+        min-width: 376px;
+        min-height: 259px;
+        border-radius: 15px;
+      }
+    }
+  }
+
+  &.text-box {
+    h5.mega-menu-ul-heading {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .mega-menu {
+      margin-top: 30px;
+
+      li {
+        display: block;
+        line-height: 20px;
+
+        a {
+          font-weight: 300;
+          min-height: auto;
+          transition: all 0.3s;
+
+          &:hover {
+            text-decoration: underline;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+  }
+}
+
+.right-side-mega {
+  display: flex;
+  gap: 20px;
+  padding: 10px 30px;
+
+  @include breakpoint(sm, max) {
+    display: block;
+  }
+}
+
+.text-box {
+  text-align: left;
+}
+
+.inner-mega-content-box {
+  .d-flex {
+    gap: 25px;
+
+    @include breakpoint(sm, max) {
+      display: block !important;
+    }
+  }
+
+  &.text-box {
+    display: flex;
+
+    &.first-dropdown {
+      padding-left: 20%;
+    }
+  }
+}
+
+.img-mega-box {
+  img {
+    @include breakpoint(sm, max) {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+}
+
+.section-heading{
+  font-size: clamp(28px, 5vw, 70px);
+  font-weight: 400;
+  text-align: center;
+  margin: 20px 0;
+  color: $body-black;
+}
+.bg-section{
+  background-color: #F6F8F2;
+}

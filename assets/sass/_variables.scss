@@ -1,0 +1,22 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+// 🎨 Colors
+$text-white: #F5F5F5;
+$full-white: #ffffff;
+$bg-header: #F6F8F2;
+$black-color: #000000;
+$body-black: #0A0A09;
+$bg-newsletter: #E0E1DA;
+// 🖋 Fonts
+$primary-font: "Barlow", sans-serif;
+
+$base-font-size: 16px;
+$container-width: 1440px;
+$gutter: 1.5rem;
+
+// 60% opacity
+$body-black-60: rgba($body-black, 0.6);
+
+// 30% opacity
+$body-black-30: rgba($body-black, 0.3);
