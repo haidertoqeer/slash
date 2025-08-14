@@ -550,6 +550,9 @@
     display: flex;
     transition: transform 0.4s ease;
     gap: 30px;
+    @include breakpoint(sm, max) {
+      gap: 0;
+    }
   }
 
   .product-card {
@@ -606,9 +609,12 @@
 
     &.prev {
       left: 20px;
+      z-index: 99;
+      display: flex !important
     }
     &.next {
       right: 20px;
+      display: flex !important
     }
   }
 

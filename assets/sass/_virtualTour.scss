@@ -16,6 +16,7 @@ $transition-speed: 0.5s;
       flex-direction: column;
       text-align: center;
       gap: 30px;
+      display: block;
     }
   }
  
@@ -25,6 +26,7 @@ $transition-speed: 0.5s;
     flex-direction: column;
     justify-content: center; // Align content vertically
     max-width: 550px; // Keep readable line length
+  
 
     h2 {
       font-size: $heading-size;
@@ -56,6 +58,9 @@ $transition-speed: 0.5s;
       align-self: flex-start; // Prevents full-width button
       transition: all 0.3s ease;
       margin: auto;
+       @media (max-width: 992px) {
+        margin-bottom: 10px;
+       }
 
       &:hover {
         background-color: #000;

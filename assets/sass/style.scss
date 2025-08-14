@@ -10,10 +10,11 @@
 @import "reviews";
 @import "virtualTour";
 @import "twoCards";
-@import "favorites"; 
+@import "favorites";
 @import "capsule";
 @import "coffeeHero";
-@import "newProduct";  
+@import "newProduct";
+
 // body{
 //     background-color: rgb(246, 252, 255);
 //     @include breakpoint(lg, max){
@@ -70,10 +71,12 @@ header {
   align-items: center;
   position: relative;
   justify-content: space-between;
-z-index: 9;
+  z-index: 9;
+
   &:hover {
     background-color: $bg-header;
-     @include breakpoint(sm, max){
+
+    @include breakpoint(sm, max) {
       background-color: transparent;
     }
   }
@@ -86,9 +89,10 @@ z-index: 9;
 
   &:hover #logo img {
     filter: brightness(0) saturate(100%);
-     @include breakpoint(sm, max){
-filter: unset;
-     }
+
+    @include breakpoint(sm, max) {
+      filter: unset;
+    }
   }
 
   &:hover .right-icons img {
@@ -205,31 +209,36 @@ li.dropdown {
 }
 
 #hero {
-  .hero-description{
+  .hero-description {
     position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-      width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
     text-align: center;
-     @include breakpoint(sm, max) {
-top: 65%;
-     }
-  h2{
-   font-size: clamp(32px, 6vw, 91px);
-    color: $full-white;
-    font-weight: 400;
+
+    @include breakpoint(sm, max) {
+      top: 65%;
+    }
+
+    h2 {
+      font-size: clamp(32px, 6vw, 91px);
+      color: $full-white;
+      font-weight: 400;
+    }
   }
-  }
+
   margin-top: -130px;
   z-index: 1;
   position: relative;
-video{
-   @include breakpoint(sm, max) {
-    min-height: 100vh;
-    object-fit: cover;
+
+  video {
+    @include breakpoint(sm, max) {
+      min-height: 100vh;
+      object-fit: cover;
+    }
   }
-}
+
   .video-overlay {
     position: absolute;
     top: 0;
@@ -247,9 +256,10 @@ video{
 
 .right-icons img {
   filter: brightness(0) invert(1);
-   @include breakpoint(sm, max){
- filter: brightness(0) invert(1) saturate(100%) contrast(100%) !important
-     }
+
+  @include breakpoint(sm, max) {
+    filter: brightness(0) invert(1) saturate(100%) contrast(100%) !important
+  }
 }
 
 .after-line-separator::after {
@@ -260,8 +270,9 @@ video{
   bottom: 0;
   left: 50px;
   right: 50px;
-   @include breakpoint(sm, max) {
-   display: none;
+
+  @include breakpoint(sm, max) {
+    display: none;
   }
 }
 
@@ -518,13 +529,14 @@ video{
   }
 }
 
-.section-heading{
+.section-heading {
   font-size: clamp(28px, 5vw, 70px);
   font-weight: 400;
   text-align: center;
   margin: 20px 0;
   color: $body-black;
 }
-.bg-section{
+
+.bg-section {
   background-color: #F6F8F2;
 }

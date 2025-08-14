@@ -396,7 +396,6 @@ updateProductCarousel();
 
 
 // 
-
 const prodSliderTrack = document.querySelector(".slider-track");
 const prodSliderPrevBtn = document.querySelector(".slider-btn.prev");
 const prodSliderNextBtn = document.querySelector(".slider-btn.next");
@@ -404,32 +403,34 @@ const prodSliderDotsContainer = document.querySelector(".slider-dots");
 const prodSliderCards = document.querySelectorAll(".product-card");
 
 let prodSliderIndex = 0;
-let prodSliderItemsPerView = getProdSliderItemsPerView();
-let prodSliderTotalSlides = Math.ceil(prodSliderCards.length / prodSliderItemsPerView);
+let prodSliderItemsPerView = getItemsPerView();
+let prodSliderTotalSlides = getTotalPages();
 
-function getProdSliderItemsPerView() {
+function getItemsPerView() {
   if (window.innerWidth <= 576) return 1;
   if (window.innerWidth <= 992) return 2;
   return 4;
 }
 
-function updateProdSlider() {
-  prodSliderItemsPerView = getProdSliderItemsPerView();
-  prodSliderTotalSlides = Math.ceil(prodSliderCards.length / prodSliderItemsPerView);
+function getTotalPages() {
+  let totalPages = Math.ceil(prodSliderCards.length / prodSliderItemsPerView);
+  totalPages = Math.ceil(totalPages / 2); // <<— halved pages
+  return Math.max(totalPages, 1);
+}
+function updateSlider() {
+  prodSliderItemsPerView = getItemsPerView();
+  prodSliderTotalSlides = getTotalPages();
 
-  // Clamp to valid range
-  if (prodSliderIndex >= prodSliderTotalSlides) {
-    prodSliderIndex = prodSliderTotalSlides - 1;
-  }
+  if (prodSliderIndex >= prodSliderTotalSlides) prodSliderIndex = prodSliderTotalSlides - 1;
   if (prodSliderIndex < 0) prodSliderIndex = 0;
 
-  const movePercent = (100 / prodSliderItemsPerView) * prodSliderIndex;
-  prodSliderTrack.style.transform = `translateX(-${movePercent}%)`;
+  const shiftPercent = prodSliderIndex * 100;
+  prodSliderTrack.style.transform = `translateX(-${shiftPercent}%)`;
 
-  updateProdSliderDots();
+  updateDots();
 }
 
-function createProdSliderDots() {
+function createDots() {
   prodSliderDotsContainer.innerHTML = "";
   for (let i = 0; i < prodSliderTotalSlides; i++) {
     const dot = document.createElement("div");
@@ -437,38 +438,37 @@ function createProdSliderDots() {
     if (i === prodSliderIndex) dot.classList.add("active");
     dot.addEventListener("click", () => {
       prodSliderIndex = i;
-      updateProdSlider();
+      updateSlider();
     });
     prodSliderDotsContainer.appendChild(dot);
   }
 }
 
-function updateProdSliderDots() {
+function updateDots() {
   document.querySelectorAll(".slider-dots .dot").forEach((dot, i) => {
     dot.classList.toggle("active", i === prodSliderIndex);
   });
 }
 
-// Always show both arrows, but prevent overscroll
 prodSliderNextBtn.addEventListener("click", () => {
   if (prodSliderIndex < prodSliderTotalSlides - 1) {
     prodSliderIndex++;
-    updateProdSlider();
+    updateSlider();
   }
 });
 
 prodSliderPrevBtn.addEventListener("click", () => {
   if (prodSliderIndex > 0) {
     prodSliderIndex--;
-    updateProdSlider();
+    updateSlider();
   }
 });
 
 window.addEventListener("resize", () => {
   prodSliderIndex = 0;
-  createProdSliderDots();
-  updateProdSlider();
+  createDots();
+  updateSlider();
 });
 
-createProdSliderDots();
-updateProdSlider();
+createDots();
+updateSlider();

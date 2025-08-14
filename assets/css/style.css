@@ -322,6 +322,11 @@
   overflow: hidden;
   background-color: #ffffff;
 }
+@media (max-width: 480px) {
+  .newsletter-section .newsletter-form {
+    position: relative;
+  }
+}
 .newsletter-section .newsletter-form input[type=email] {
   flex: 1;
   padding: 15px 20px;
@@ -345,6 +350,15 @@
   font-size: 18px;
   border-radius: 0 50px 50px 0;
   transition: background-color 0.3s ease;
+}
+@media (max-width: 480px) {
+  .newsletter-section .newsletter-form button {
+    position: absolute;
+    width: 60px !important;
+    right: 0;
+    height: 100%;
+    border-radius: 0 !important;
+  }
 }
 .newsletter-section .newsletter-form button:hover {
   background-color: rgb(36.8421052632, 36.8421052632, 33.1578947368);
@@ -619,6 +633,7 @@
     flex-direction: column;
     text-align: center;
     gap: 30px;
+    display: block;
   }
 }
 .virtual-tours .text-content {
@@ -657,6 +672,11 @@
   align-self: flex-start;
   transition: all 0.3s ease;
   margin: auto;
+}
+@media (max-width: 992px) {
+  .virtual-tours .text-content .read-more-btn {
+    margin-bottom: 10px;
+  }
 }
 .virtual-tours .text-content .read-more-btn:hover {
   background-color: #000;
@@ -1382,6 +1402,11 @@
   transition: transform 0.4s ease;
   gap: 30px;
 }
+@media (max-width: 575.98px) {
+  .product-slider-section .slider-track {
+    gap: 0;
+  }
+}
 .product-slider-section .product-card {
   background: transparent;
   text-align: center;
@@ -1431,9 +1456,12 @@
 }
 .product-slider-section .slider-btn.prev {
   left: 20px;
+  z-index: 99;
+  display: flex !important;
 }
 .product-slider-section .slider-btn.next {
   right: 20px;
+  display: flex !important;
 }
 .product-slider-section .slider-dots {
   display: flex;

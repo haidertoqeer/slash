@@ -25,6 +25,9 @@
     border-radius: 50px;
     overflow: hidden;
     background-color: $full-white;
+      @media (max-width: 480px) {
+        position: relative;
+      }
 
     input[type="email"] {
       flex: 1;
@@ -41,14 +44,20 @@
 
     button {
       background-color: $body-black;
-    color: rgba($full-white, 0.5);
+      color: rgba($full-white, 0.5);
       border: none;
       padding: 0 25px;
       cursor: pointer;
       font-size: 18px;
       border-radius: 0 50px 50px 0;
       transition: background-color 0.3s ease;
-
+  @media (max-width: 480px) {
+      position: absolute;
+      width: 60px !important;
+      right: 0;
+      height: 100%;
+      border-radius: 0 !important;
+  }
       &:hover {
         background-color: lighten($body-black, 10%);
       }
